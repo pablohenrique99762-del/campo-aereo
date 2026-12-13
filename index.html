@@ -24,19 +24,21 @@
 <section class="welcome" id="painel"><div class="eyebrow">Tecnologia • Precisão • Rastreabilidade</div><h1>Decisões melhores começam com uma operação bem planejada.</h1><p>Centralize cálculos, planejamento e registros da pulverização agrícola com drones. Uma ferramenta prática para apoiar o trabalho no campo.</p><div class="welcome-bottom"><span class="pill">Cana-de-açúcar</span><span class="pill">Multimarcas</span><span class="pill">Planejamento de calda</span><span class="pill">Diário de operação</span></div></section>
 <section class="section"><div class="section-head"><div><h2>Visão geral</h2><p>Resumo dos registros salvos neste dispositivo.</p></div><button class="btn light" onclick="document.getElementById('operacoes').scrollIntoView({behavior:'smooth'})">＋ Nova operação</button></div>
 <div class="stats"><div class="stat-card"><div class="stat-top">Operações registradas <span class="stat-icon">▤</span></div><div class="stat-value" id="statOps">0</div><div class="stat-foot">Neste navegador</div></div><div class="stat-card"><div class="stat-top">Área registrada <span class="stat-icon">⌖</span></div><div class="stat-value" id="statArea">0 ha</div><div class="stat-foot">Soma das áreas informadas</div></div><div class="stat-card"><div class="stat-top">Calda calculada <span class="stat-icon">◌</span></div><div class="stat-value" id="statMix">0 L</div><div class="stat-foot">Estimativa das operações</div></div><div class="stat-card"><div class="stat-top">Checklist <span class="stat-icon">✓</span></div><div class="stat-value" id="statChecks">0/6</div><div class="stat-foot">Itens marcados nesta sessão</div></div></div></section>
-<section class="section" id="calculadora"><div class="section-head"><div><h2>Calculadora de calda</h2><p>Calcule volume total, quantidade prescrita e abastecimentos.</p></div></div><div class="card"><div class="field-grid">
+<section class="section" id="calculadora"><div class="section-head"><div><h2>Calculadora de calda</h2><p>Adicione todos os produtos que farão parte da mesma mistura.</p></div></div><div class="card">
+<div class="field-grid">
 <div class="field"><label for="area">Área a tratar (ha)</label><input id="area" type="number" min="0" step=".01" value="10"></div>
-<div class="field"><label for="rate">Volume de aplicação (L/ha)</label><input id="rate" type="number" min="0" step=".1" value="10"></div>
-<div class="field"><label for="doseBasis">Como a dose foi prescrita?</label><select id="doseBasis"><option value="ha">Quantidade por hectare</option><option value="100L">Quantidade por 100 litros de calda</option></select></div>
-<div class="field"><label for="dose">Dose prescrita</label><input id="dose" type="number" min="0" step=".001" value="1"></div>
-<div class="field"><label for="unit">Unidade da dose</label><select id="unit"><option value="L">Litros (L)</option><option value="mL">Mililitros (mL)</option><option value="kg">Quilos (kg)</option><option value="g">Gramas (g)</option></select></div>
+<div class="field"><label for="rate">Volume final de aplicação (L/ha)</label><input id="rate" type="number" min="0" step=".1" value="10"></div>
+<div class="field"><label for="doseBasis">A dose de cada produto está prescrita por:</label><select id="doseBasis"><option value="ha">Hectare (ha)</option><option value="100L">100 litros de calda</option></select></div>
 <div class="field"><label for="tank">Capacidade útil do tanque (L)</label><input id="tank" type="number" min="0" step=".1" value="40"></div>
-<div class="field"><label for="reserve">Reserva por tanque (L)</label><input id="reserve" type="number" min="0" step=".1" value="0"></div></div>
-<div class="result-grid" aria-live="polite"><div class="result"><span>Calda total</span><strong id="mix">100,00 L</strong></div><div class="result"><span>Produto total</span><strong id="product">10,00 L</strong></div><div class="result"><span>Abastecimentos</span><strong id="loads">3</strong></div></div>
-<div class="grid2" style="margin-top:10px"><div class="result-sub"><b>Água estimada no total:</b> <span id="water">90,00 L</span><br><span id="waterNote">Estimativa para produto líquido.</span></div><div class="result-sub"><b>Área por tanque cheio:</b> <span id="haTank">4,00 ha</span><br><b>Último abastecimento:</b> <span id="lastLoad">20,00 L</span></div></div>
-<div class="table-wrap" style="margin-top:12px"><table><thead><tr><th>Abastecimento</th><th>Área atendida</th><th>Calda</th><th>Produto</th></tr></thead><tbody id="tankBreakdown"><tr><td colspan="4">Preencha os dados para ver o detalhamento.</td></tr></tbody></table></div>
-<div class="callout">Use somente a dose e a unidade da bula/receituário. Se escolher dose por 100 L, o cálculo usa a concentração prescrita sobre o volume final de calda. A água é apenas uma estimativa matemática para produto líquido; não substitui instruções de preparo, compatibilidade, ordem de mistura ou volume final do fabricante. Para produtos em kg/g, não subtraia massa de litros.</div></div></section>
-<section class="section" id="operacoes"><div class="section-head"><div><h2>Diário de operações</h2><p>Registre aplicações para consultar e imprimir depois.</p></div><div class="toolbar"><button class="btn light" onclick="exportCSV()">Exportar CSV</button></div></div>
+<div class="field"><label for="reserve">Reserva que não será usada (L)</label><input id="reserve" type="number" min="0" step=".1" value="0"></div>
+</div>
+<div style="display:flex;align-items:center;justify-content:space-between;gap:10px;margin:20px 0 10px"><div><h3 style="margin:0">Produtos da mistura</h3><p class="muted" style="font-size:12px;margin:3px 0">Cadastre um produto por linha, com a dose indicada na bula/receituário.</p></div><button class="btn light" type="button" onclick="addProduct()">＋ Adicionar produto</button></div>
+<div id="productRows" style="display:grid;gap:10px"></div>
+<div class="result-grid" aria-live="polite"><div class="result"><span>Volume total de calda</span><strong id="mix">100,00 L</strong></div><div class="result"><span>Quantidade total de produtos</span><strong id="product">—</strong></div><div class="result"><span>Abastecimentos estimados</span><strong id="loads">3</strong></div></div>
+<div class="grid2" style="margin-top:10px"><div class="result-sub"><b>Água estimada:</b> <span id="water">—</span><br><span id="waterNote">Estimativa sujeita às instruções do fabricante.</span></div><div class="result-sub"><b>Área por tanque cheio:</b> <span id="haTank">4,00 ha</span><br><b>Volume do último tanque:</b> <span id="lastLoad">20,00 L</span></div></div>
+<div class="table-wrap" style="margin-top:12px"><table><thead><tr><th>Abastecimento</th><th>Área atendida</th><th>Calda</th><th>Quantidade de cada produto</th></tr></thead><tbody id="tankBreakdown"><tr><td colspan="4">Preencha os dados para ver o detalhamento.</td></tr></tbody></table></div>
+<div class="callout">A calculadora soma as quantidades de cada produto separadamente. Ela não confirma compatibilidade de mistura nem define se os produtos podem ser aplicados juntos. Use somente combinações autorizadas, doses e unidades da bula/receituário, respeitando ordem de mistura, volume final e orientação do responsável técnico. A água estimada é apenas matemática e não substitui o procedimento do fabricante.</div>
+</div></section><section class="section" id="operacoes"><div class="section-head"><div><h2>Diário de operações</h2><p>Registre aplicações para consultar e imprimir depois.</p></div><div class="toolbar"><button class="btn light" onclick="exportCSV()">Exportar CSV</button></div></div>
 <div class="grid2"><div class="card"><h3>Novo registro</h3><div class="field-grid" style="margin-top:12px">
 <div class="field"><label for="farm">Fazenda / propriedade</label><input id="farm" placeholder="Nome da fazenda"></div><div class="field"><label for="fieldName">Talhão</label><input id="fieldName" placeholder="Ex.: Talhão 04"></div>
 <div class="field"><label for="opDate">Data</label><input id="opDate" type="date"></div><div class="field"><label for="opArea">Área aplicada (ha)</label><input id="opArea" type="number" min=".01" step=".01" placeholder="Ex.: 12"></div>
@@ -75,30 +77,48 @@
 <div id="toast" class="toast hide" role="status"></div>
 <script>
 const $=id=>document.getElementById(id),fmt=n=>Number(n).toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2});
+let productCounter=0;
+function addProduct(name='',dose='',unit='L'){
+ const id=++productCounter,row=document.createElement('div');row.className='card product-row';row.dataset.productId=id;
+ row.style.cssText='padding:13px;box-shadow:none;background:#fbfdf9';
+ const grid=document.createElement('div');grid.className='field-grid';
+ const nameField=document.createElement('div');nameField.className='field';const nameLabel=document.createElement('label');nameLabel.textContent='Nome do produto';const nameInput=document.createElement('input');nameInput.type='text';nameInput.placeholder='Ex.: Produto A';nameInput.className='p-name';nameLabel.append(nameInput);nameField.append(nameLabel);
+ const doseField=document.createElement('div');doseField.className='field';const doseLabel=document.createElement('label');doseLabel.textContent='Dose prescrita';const doseInput=document.createElement('input');doseInput.type='number';doseInput.min='0';doseInput.step='any';doseInput.placeholder='Informe a dose';doseInput.className='p-dose';doseLabel.append(doseInput);doseField.append(doseLabel);
+ const unitField=document.createElement('div');unitField.className='field';const unitLabel=document.createElement('label');unitLabel.textContent='Unidade';const unitSelect=document.createElement('select');unitSelect.className='p-unit';[['L','Litros (L)'],['mL','Mililitros (mL)'],['kg','Quilos (kg)'],['g','Gramas (g)']].forEach(([v,t])=>{const o=document.createElement('option');o.value=v;o.textContent=t;unitSelect.append(o)});unitLabel.append(unitSelect);unitField.append(unitLabel);
+ const removeWrap=document.createElement('div');removeWrap.className='field';const removeLabel=document.createElement('label');removeLabel.textContent=' ';const remove=document.createElement('button');remove.type='button';remove.className='btn light';remove.textContent='Remover produto';remove.onclick=()=>{row.remove();if(!document.querySelector('.product-row'))addProduct();calc()};removeLabel.append(remove);removeWrap.append(removeLabel);
+ grid.append(nameField,doseField,unitField,removeWrap);row.append(grid);$('productRows').append(row);
+ nameInput.value=name;doseInput.value=dose;unitSelect.value=unit;
+ [nameInput,doseInput,unitSelect].forEach(el=>el.addEventListener('input',calc));calc();
+}
+function readProducts(){return [...document.querySelectorAll('.product-row')].map(row=>({name:row.querySelector('.p-name').value.trim()||'Produto sem nome',dose:+row.querySelector('.p-dose').value,unit:row.querySelector('.p-unit').value})).filter(p=>Number.isFinite(p.dose)&&p.dose>0)}
+function qtyFor(p,areaPart,volumePart){return $('doseBasis').value==='ha'?areaPart*p.dose:(volumePart/100)*p.dose}
+function fmtQty(v,unit){return fmt(v)+' '+unit}
 function calc(){
- const ha=+$('area').value,rate=+$('rate').value,dose=+$('dose').value,unit=$('unit').value,basis=$('doseBasis').value,tank=+$('tank').value,reserve=+$('reserve').value,usable=tank-reserve;
- const valid=Number.isFinite(ha)&&ha>0&&rate>0&&dose>=0&&tank>0&&reserve>=0&&reserve<tank;
- const mix=ha*rate,prod=basis==='ha'?ha*dose:(mix/100)*dose,loads=valid?Math.ceil(mix/usable):0,areaFull=usable/rate;
- const unitLabel=unit,fmtDose=(v)=>fmt(v)+' '+unitLabel;
- $('mix').textContent=valid?fmt(mix)+' L':'—';$('product').textContent=valid?fmtDose(prod):'—';$('loads').textContent=valid?loads:'—';
- $('haTank').textContent=valid?fmt(areaFull)+' ha':'—';
- const isLiquid=unit==='L'||unit==='mL',productL=unit==='L'?prod:prod/1000;
- $('water').textContent=valid&&isLiquid?fmt(Math.max(0,mix-productL))+' L':(valid?'Não estimada':'—');
- $('waterNote').textContent=valid?(isLiquid?'Estimativa: calda total menos volume do produto líquido.':'Produto em massa: água não calculada por subtração.'):'Informe valores válidos.';
- let last=0,remain=mix;
- if(valid){last=mix-(loads-1)*usable;if(Math.abs(last)<1e-8)last=usable;}
+ const ha=+$('area').value,rate=+$('rate').value,tank=+$('tank').value,reserve=+$('reserve').value,usable=tank-reserve,basis=$('doseBasis').value;
+ const valid=Number.isFinite(ha)&&ha>0&&Number.isFinite(rate)&&rate>0&&tank>0&&reserve>=0&&reserve<tank;
+ const mix=ha*rate,loads=valid?Math.ceil(mix/usable):0,areaFull=valid?usable/rate:0,products=readProducts();
+ $('mix').textContent=valid?fmt(mix)+' L':'—';$('loads').textContent=valid?loads:'—';$('haTank').textContent=valid?fmt(areaFull)+' ha':'—';
+ const totals=products.map(p=>({...p,total:valid?qtyFor(p,ha,mix):0}));
+ $('product').textContent=valid&&totals.length?totals.map(p=>p.name+': '+fmtQty(p.total,p.unit)).join(' | '):(valid?'Informe as doses':'—');
+ const allLiquid=totals.every(p=>p.unit==='L'||p.unit==='mL'),liquidTotal=totals.reduce((s,p)=>s+(p.unit==='L'?p.total:p.unit==='mL'?p.total/1000:0),0);
+ $('water').textContent=valid&&totals.length&&allLiquid?fmt(Math.max(0,mix-liquidTotal))+' L':'Não calculada';
+ $('waterNote').textContent=valid&&totals.length&&allLiquid?'Estimativa matemática subtraindo apenas produtos líquidos do volume de calda.':'Preencha produtos; se houver produto em kg/g, a água não é estimada por subtração.';
+ let last=0;if(valid){last=mix-(loads-1)*usable;if(Math.abs(last)<1e-8)last=usable}
  $('lastLoad').textContent=valid?fmt(last)+' L':'—';
  const body=$('tankBreakdown');body.innerHTML='';
- if(!valid){body.innerHTML='<tr><td colspan="4">Confira área, volume, tanque e reserva. A reserva deve ser menor que a capacidade.</td></tr>';return null;}
+ if(!valid){body.innerHTML='<tr><td colspan="4">Confira área, volume de aplicação, capacidade e reserva do tanque.</td></tr>';return null}
+ if(!products.length){body.innerHTML='<tr><td colspan="4">Adicione pelo menos um produto e informe uma dose maior que zero.</td></tr>';return null}
+ let remain=mix;
  for(let i=0;i<loads;i++){
-  const vol=Math.min(usable,remain),areaPart=vol/rate,prodPart=basis==='ha'?areaPart*dose:(vol/100)*dose;
-  const tr=document.createElement('tr');
-  [String(i+1),fmt(areaPart)+' ha',fmt(vol)+' L',fmtDose(prodPart)].forEach(v=>{const td=document.createElement('td');td.textContent=v;tr.append(td)});
+  const vol=Math.min(usable,remain),areaPart=vol/rate,tr=document.createElement('tr'),qtyText=products.map(p=>p.name+': '+fmtQty(qtyFor(p,areaPart,vol),p.unit)).join(' · ');
+  [String(i+1),fmt(areaPart)+' ha',fmt(vol)+' L',qtyText].forEach(v=>{const td=document.createElement('td');td.textContent=v;tr.append(td)});
   body.append(tr);remain-=vol;
  }
- return {ha,mix,prod,unit,loads};
+ return {ha,mix,loads,products:totals};
 }
-['area','rate','dose','doseBasis','unit','tank','reserve'].forEach(id=>$(id).addEventListener('input',calc));calc();
+['area','rate','doseBasis','tank','reserve'].forEach(id=>$(id).addEventListener('input',calc));
+addProduct('','1','L');
+calc();
 let ops=[];try{ops=JSON.parse(localStorage.getItem('campoAereoOps')||'[]')}catch(e){ops=[]}
 function toast(msg){$('toast').textContent=msg;$('toast').classList.remove('hide');setTimeout(()=>$('toast').classList.add('hide'),2600)}
 function renderOps(){const list=$('operationList');list.innerHTML='';if(!ops.length){list.innerHTML='<div class="empty">Nenhuma operação registrada ainda.</div>'}else{ops.slice().reverse().forEach((o,idx)=>{const real=ops.length-1-idx,el=document.createElement('div');el.className='operation';const info=document.createElement('div'),b=document.createElement('b'),small=document.createElement('small'),del=document.createElement('button');b.textContent=(o.farm||'Fazenda não informada')+' · '+(o.field||'Talhão não informado');small.textContent=[o.date,o.target,o.area+' ha',o.drone].filter(Boolean).join(' · ');info.append(b,small);del.className='btn light';del.textContent='Excluir';del.onclick=()=>{ops.splice(real,1);persist();renderOps();updateStats();toast('Registro excluído')};el.append(info,del);list.append(el)})}updateStats()}
