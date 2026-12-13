@@ -28,7 +28,7 @@
 <section class="section" id="calculadora"><div class="section-head"><div><h2>Calculadora de calda</h2><p>Adicione todos os produtos que farão parte da mesma mistura.</p></div></div><div class="card">
 <div class="field-grid">
 <div class="field"><label for="area">Área a tratar (ha)</label><input id="area" type="number" min="0" step=".01" value="10"></div>
-<div class="field"><label for="rate">Volume final de aplicação (L/ha)</label><input id="rate" type="number" min="0" step=".1" value="10"></div>
+<div class="field"><label for="rate">Volume de aplicação (L/ha)</label><input id="rate" type="number" min="0.01" step="any" inputmode="decimal" value="10" placeholder="Ex.: 2, 5, 10, 20, 40..."></div>
 <div class="field"><label for="doseBasis">A dose de cada produto está prescrita por:</label><select id="doseBasis"><option value="ha">Hectare (ha)</option><option value="100L">100 litros de calda</option></select></div>
 <div class="field"><label for="tank">Capacidade útil do tanque (L)</label><input id="tank" type="number" min="0" step=".1" value="40"></div>
 <div class="field"><label for="reserve">Reserva que não será usada (L)</label><input id="reserve" type="number" min="0" step=".1" value="0"></div>
